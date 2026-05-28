@@ -77,6 +77,13 @@ export default function AboutPage() {
                   </div>
                   <div className="border-l-2 border-blue-100 pl-6 space-y-8">
 
+                     <div className="relative">
+                      <div className="absolute -left-[33px] top-1 w-4 h-4 bg-blue-600 rounded-full border-4 border-white"></div>
+                      <h3 className="font-bold text-lg">IBM SkillsBuild University Education - IT</h3>
+                      <p className="text-blue-600 font-medium">IBMN Skillsbulid & Hacktiv8 Indo</p>
+                      <p className="text-slate-500 text-sm italic">Recent</p>
+                    </div>
+
                     <div className="relative">
                       <div className="absolute -left-[33px] top-1 w-4 h-4 bg-blue-600 rounded-full border-4 border-white"></div>
                       <h3 className="font-bold text-lg">Event Online Quality Assurance - “Website Pemerintah Sering Error? Inilah Akibat 
@@ -198,6 +205,24 @@ export default function AboutPage() {
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div className="bg-white/80 backdrop-blur-sm p-4 rounded-2xl border border-slate-200/60 shadow-lg shadow-slate-200/20 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300 group">
+              <div className="relative w-full h-48 mb-4 bg-slate-100 rounded-xl overflow-hidden border border-slate-100">
+                <Image src="/BUILDAI.png" alt="Certificate 1" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <h3 className="font-bold text-lg text-slate-800 line-clamp-2">Intelligent by Design: Build an AI Agent</h3>
+              <p className="text-blue-600 text-sm font-medium mt-1">[IBM SkillsBuild]</p>
+              <p className="text-slate-500 text-sm mt-2">Issued: 13 May 2026</p>
+            </div>
+
+            <div className="bg-white/80 backdrop-blur-sm p-4 rounded-2xl border border-slate-200/60 shadow-lg shadow-slate-200/20 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300 group">
+              <div className="relative w-full h-48 mb-4 bg-slate-100 rounded-xl overflow-hidden border border-slate-100">
+                <Image src="/LLM.png" alt="Certificate 1" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <h3 className="font-bold text-lg text-slate-800 line-clamp-2">Introduction to Large Language Models</h3>
+              <p className="text-blue-600 text-sm font-medium mt-1">[IBM SkillsBuild]</p>
+              <p className="text-slate-500 text-sm mt-2">Issued: 12 May 2026</p>
+            </div>
             
             <div className="bg-white/80 backdrop-blur-sm p-4 rounded-2xl border border-slate-200/60 shadow-lg shadow-slate-200/20 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300 group">
               <div className="relative w-full h-48 mb-4 bg-slate-100 rounded-xl overflow-hidden border border-slate-100">
