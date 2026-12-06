@@ -7,6 +7,7 @@ import {
   ExternalArrowIcon,
 } from '@/components/Icons';
 import {
+  CERTIFICATES,
   EXPERIENCES,
   FALLBACK_PROJECTS,
   PROFILE,
@@ -419,7 +420,8 @@ export default function HomePage() {
 
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-grid-line)] bg-[var(--color-bg-deep)] px-6 py-5 sm:px-8 lg:px-10">
               <p className="text-sm text-[var(--color-text-muted)]">
-                Read academic history and all 8 verified certificates.
+                Read academic history and all {CERTIFICATES.length} verified
+                certificates.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link href="/about" className="btn-secondary">

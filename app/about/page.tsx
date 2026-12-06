@@ -3,7 +3,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import PageTransition from '@/components/PageTransition';
 import { ArrowRightIcon, CrosshairMark } from '@/components/Icons';
-import { EDUCATION, PROFILE, SKILL_GROUPS } from '@/lib/portfolio-data';
+import {
+  CERTIFICATES,
+  EDUCATION,
+  PROFILE,
+  SKILL_GROUPS,
+} from '@/lib/portfolio-data';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -195,7 +200,8 @@ export default function AboutPage() {
               Continue Reading
             </p>
             <h2 className="type-h3 mt-1 font-bold text-[var(--color-text-primary)]">
-              Inspect campus leadership, workshops, and all 8 certificates.
+              Inspect campus leadership, workshops, and all{' '}
+              {CERTIFICATES.length} certificates.
             </h2>
           </div>
           <div className="flex flex-wrap gap-3">

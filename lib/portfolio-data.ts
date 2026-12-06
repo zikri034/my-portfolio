@@ -30,12 +30,21 @@ export type EducationItem = {
   status: string;
 };
 
+export type CertificateCategory =
+  | 'AI & Agents'
+  | 'Data & Cloud'
+  | 'Software & Python'
+  | 'Campus & General';
+
 export type CertificateItem = {
   id: string;
   title: string;
   issuer: string;
   issued: string;
+  category: CertificateCategory;
   image: string;
+  pdfUrl: string;
+  verifyUrl?: string;
 };
 
 export type SkillGroup = {
@@ -124,8 +133,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
     index: '02',
     label: 'Data, ML & Spatial',
     summary:
-      'Applied classification models, LLM workflow prototyping, and vector mapping with QGIS.',
-    items: ['Machine Learning', 'QGIS', 'C++'],
+      'Applied Python, Azure AI Foundry, Microsoft Fabric pipelines, IBM Granite classification, and QGIS vector mapping.',
+    items: ['Python', 'Machine Learning', 'Microsoft Azure', 'QGIS', 'C++'],
   },
   {
     index: '03',
@@ -162,13 +171,31 @@ export const EDUCATION: EducationItem[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    id: 'ibm-skillsbuild',
-    role: 'IBM SkillsBuild University Education (IT)',
-    organization: 'IBM SkillsBuild & Hacktiv8 Indonesia',
-    period: 'May 2026',
+    id: 'maju-bareng-ai',
+    role: 'Maju Bareng AI: AI Productivity & API Integration',
+    organization: 'Hacktiv8 Indonesia, Google.org & AVPN',
+    period: 'Oct 2026',
     category: 'Technical Programs',
     detail:
-      'Completed university IT track covering Large Language Model fundamentals and practical AI agent design.',
+      'Completed 10-hour developer track with a final project integrating AI APIs into practical software workflows.',
+  },
+  {
+    id: 'ms-elevate',
+    role: 'Microsoft Elevate Training Center Skill Sprint',
+    organization: 'Microsoft Indonesia & Dicoding',
+    period: 'Sep 2026',
+    category: 'Technical Programs',
+    detail:
+      'Completed 14-hour sprint covering end-to-end Data Science in Microsoft Fabric and Gen AI applications on Microsoft Azure.',
+  },
+  {
+    id: 'ibm-skillsbuild',
+    role: 'IBM SkillsBuild University Education: AI Agent for Programming',
+    organization: 'IBM SkillsBuild & Hacktiv8 Indonesia',
+    period: 'May - Aug 2026',
+    category: 'Technical Programs',
+    detail:
+      'Built an end-to-end AI agent capstone prototype with Langflow and IBM tools, earning a final project score of 90.',
   },
   {
     id: 'dibimbing-uiux',
@@ -209,7 +236,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'pr-coord',
     role: 'Public Relations Coordinator Meeting',
-    organization: 'IS Student Association, UPN Veteran Yogyakarta',
+    organization: 'HIMASISFO, UPN Veteran Yogyakarta',
     period: '2025 - 2026',
     category: 'Leadership',
     detail:
@@ -217,17 +244,17 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'advocacy',
-    role: 'Advocacy Staff',
-    organization: 'IS Student Association, UPN Veteran Yogyakarta',
+    role: 'Advocacy Staff (Departemen ADVOKESMA)',
+    organization: 'HIMASISFO, UPN Veteran Yogyakarta',
     period: '2025 - 2026',
     category: 'Leadership',
     detail:
-      'Gathered student academic feedback and mediated discussions between cohorts and faculty.',
+      'Served in Kabinet Gelora Harmoni gathering academic feedback and mediating cohort discussions with faculty.',
   },
   {
     id: 'chair-is',
     role: 'Chairperson of IS Study Program Discussion',
-    organization: 'IS Student Association, UPN Veteran Yogyakarta',
+    organization: 'HIMASISFO, UPN Veteran Yogyakarta',
     period: '2025',
     category: 'Leadership',
     detail:
@@ -236,7 +263,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'chair-inf',
     role: 'Chairperson of Informatics Department Discussion',
-    organization: 'IS Student Association, UPN Veteran Yogyakarta',
+    organization: 'HIMASISFO, UPN Veteran Yogyakarta',
     period: '2025',
     category: 'Leadership',
     detail:
@@ -273,59 +300,243 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const CERTIFICATES: CertificateItem[] = [
   {
-    id: 'buildai',
+    id: 'ibm-unleashing-ai-agents',
+    title: 'Unleashing the Power of AI Agents',
+    issuer: 'IBM SkillsBuild',
+    issued: '30 Oct 2026',
+    category: 'AI & Agents',
+    image: '/Certifications/previews/ibm-unleashing-ai-agents.jpg',
+    pdfUrl:
+      '/Certifications/Completion%20Certificate%20_%20Unleashing%20the%20Power%20of%20AI%20Agents_SkillsBuild.pdf',
+  },
+  {
+    id: 'ibm-classifying-data-granite',
+    title: 'Classifying Data Using IBM Granite',
+    issuer: 'IBM SkillsBuild',
+    issued: '29 Oct 2026',
+    category: 'Data & Cloud',
+    image: '/Certifications/previews/ibm-classifying-data-granite.jpg',
+    pdfUrl:
+      '/Certifications/Completion%20Certificate%20_Classifying%20Data%20Using%20IBM%20Granite_SkillsBuild.pdf',
+  },
+  {
+    id: 'ibm-getting-started-data',
+    title: 'Getting Started with Data',
+    issuer: 'IBM SkillsBuild',
+    issued: '29 Oct 2026',
+    category: 'Data & Cloud',
+    image: '/Certifications/previews/ibm-getting-started-data.jpg',
+    pdfUrl:
+      '/Certifications/Completion%20Certificate%20_%20Started%20Data_SkillsBuild.pdf',
+  },
+  {
+    id: 'hacktiv8-maju-bareng-ai',
+    title: 'AI Productivity and AI API Integration for Developers',
+    issuer: 'Hacktiv8 Indonesia (Maju Bareng AI / Google.org)',
+    issued: '27 Oct 2026',
+    category: 'AI & Agents',
+    image: '/Certifications/previews/hacktiv8-maju-bareng-ai.jpg',
+    pdfUrl:
+      '/Certifications/1793094350333-447dbba1-c297-4299-b0ac-6d90bf253588.pdf',
+  },
+  {
+    id: 'microsoft-elevate-fabric-azure',
+    title: 'Data Science with Microsoft Fabric & Gen AI with Microsoft Azure',
+    issuer: 'Microsoft Elevate & Dicoding',
+    issued: '30 Sep 2026',
+    category: 'Data & Cloud',
+    image: '/Certifications/previews/microsoft-elevate-fabric-azure.jpg',
+    pdfUrl: '/Certifications/microsoftelevate.pdf',
+  },
+  {
+    id: 'dicoding-azure-genai',
+    title: 'Membangun Aplikasi Gen AI dengan Microsoft Azure',
+    issuer: 'Dicoding & Microsoft',
+    issued: '23 Sep 2026',
+    category: 'Data & Cloud',
+    image: '/Certifications/previews/dicoding-azure-genai.jpg',
+    pdfUrl: '/Certifications/sertifikat_course_azure.pdf',
+    verifyUrl: 'https://www.dicoding.com/certificates/N9ZO05VG8XG5',
+  },
+  {
+    id: 'dicoding-microsoft-fabric',
+    title: 'Belajar Penerapan Data Science dengan Microsoft Fabric',
+    issuer: 'Dicoding & Microsoft',
+    issued: '19 Sep 2026',
+    category: 'Data & Cloud',
+    image: '/Certifications/previews/dicoding-microsoft-fabric.jpg',
+    pdfUrl: '/Certifications/sertifikat_course_fabric.pdf',
+    verifyUrl: 'https://www.dicoding.com/certificates/N9ZO0597YXG5',
+  },
+  {
+    id: 'dicoding-python',
+    title: 'Memulai Pemrograman dengan Python (60 Hours)',
+    issuer: 'Dicoding Indonesia',
+    issued: '16 Sep 2026',
+    category: 'Software & Python',
+    image: '/Certifications/previews/dicoding-python.jpg',
+    pdfUrl: '/Certifications/sertifikat_course_python.pdf',
+    verifyUrl: 'https://www.dicoding.com/certificates/6RPNOW2J5X2M',
+  },
+  {
+    id: 'dicoding-dasar-ai',
+    title: 'Belajar Dasar AI',
+    issuer: 'Dicoding Indonesia',
+    issued: '10 Sep 2026',
+    category: 'AI & Agents',
+    image: '/Certifications/previews/dicoding-dasar-ai.jpg',
+    pdfUrl: '/Certifications/sertifikat_course_dasar-ai.pdf',
+    verifyUrl: 'https://www.dicoding.com/certificates/MEPJMKD3JP3V',
+  },
+  {
+    id: 'dicoding-prompt-engineering',
+    title: 'Prompt Engineering untuk Software Developer',
+    issuer: 'Dicoding Indonesia',
+    issued: '07 Sep 2026',
+    category: 'AI & Agents',
+    image: '/Certifications/previews/dicoding-prompt-engineering.jpg',
+    pdfUrl:
+      '/Certifications/sertifikat_course_753_6021519_070926210402.pdf',
+    verifyUrl: 'https://www.dicoding.com/certificates/81P2K8NMOXOY',
+  },
+  {
+    id: 'dicoding-financial-literacy',
+    title: 'Introduction to Financial Literacy',
+    issuer: 'Dicoding (Coding Camp DBS Foundation)',
+    issued: '07 Sep 2026',
+    category: 'Campus & General',
+    image: '/Certifications/previews/dicoding-financial-literacy.jpg',
+    pdfUrl: '/Certifications/sertifikat_course_keuangan.pdf',
+    verifyUrl: 'https://www.dicoding.com/certificates/L4PQW61K4PO1',
+  },
+  {
+    id: 'google-gemini-student',
+    title: 'Siswa Tersertifikasi Gemini (Universitas)',
+    issuer: 'Google for Education',
+    issued: '05 Sep 2026',
+    category: 'AI & Agents',
+    image: '/Certifications/previews/google-gemini-student.jpg',
+    pdfUrl: '/Certifications/Gemini%20Certifications%201.pdf',
+  },
+  {
+    id: 'google-gemini-educator',
+    title: 'Pendidik Tersertifikasi Gemini',
+    issuer: 'Google for Education',
+    issued: '05 Sep 2026',
+    category: 'AI & Agents',
+    image: '/Certifications/previews/google-gemini-educator.jpg',
+    pdfUrl: '/Certifications/Gemini%20Certifications%202.pdf',
+  },
+  {
+    id: 'hacktiv8-ibm-ai-agent',
+    title: 'IT: AI Agent for Programming (Certificate of Accomplishment)',
+    issuer: 'Hacktiv8 Indonesia & IBM SkillsBuild',
+    issued: '10 Aug 2026',
+    category: 'AI & Agents',
+    image: '/Certifications/previews/hacktiv8-ibm-ai-agent.jpg',
+    pdfUrl: '/Certifications/Hacktiv8.pdf',
+  },
+  {
+    id: 'hacktiv8-ibm-transcript',
+    title: 'IT: AI Agent for Programming (Student Transcript, Score 90)',
+    issuer: 'Hacktiv8 Indonesia & IBM SkillsBuild',
+    issued: '10 Aug 2026',
+    category: 'AI & Agents',
+    image: '/Certifications/previews/hacktiv8-ibm-transcript.jpg',
+    pdfUrl: '/Certifications/hacktiv8_2.pdf',
+  },
+  {
+    id: 'ibm-build-ai-agent-badge',
+    title: 'Build an AI Agent (Credly Digital Badge)',
+    issuer: 'IBM SkillsBuild',
+    issued: '13 May 2026',
+    category: 'AI & Agents',
+    image: '/Certifications/previews/ibm-build-ai-agent-badge.jpg',
+    pdfUrl: '/Certifications/BuildanAIAgent_Badge.pdf',
+    verifyUrl: 'https://www.credly.com/go/hKsqkfo9',
+  },
+  {
+    id: 'ibm-intelligent-by-design',
     title: 'Intelligent by Design: Build an AI Agent',
     issuer: 'IBM SkillsBuild',
     issued: '13 May 2026',
-    image: '/BUILDAI.png',
+    category: 'AI & Agents',
+    image: '/Certifications/previews/ibm-intelligent-by-design.jpg',
+    pdfUrl:
+      '/Certifications/Completion%20Certificate_Build%20Your%20AI%20Agent%20_%20SkillsBuild.pdf',
   },
   {
-    id: 'llm',
+    id: 'ibm-intro-llm',
     title: 'Introduction to Large Language Models',
     issuer: 'IBM SkillsBuild',
     issued: '12 May 2026',
-    image: '/LLM.png',
+    category: 'AI & Agents',
+    image: '/Certifications/previews/ibm-intro-llm.jpg',
+    pdfUrl: '/Certifications/Completion%20Certificate%20_%20SkillsBuild.pdf',
   },
   {
-    id: 'uiux',
+    id: 'dibimbing-uiux',
     title: 'UI/UX Strategy & Motion Workshop',
     issuer: 'Dibimbing',
     issued: '30 Apr 2026',
-    image: '/uiux.png',
+    category: 'Software & Python',
+    image: '/Certifications/previews/dibimbing-uiux.jpg',
+    pdfUrl: '/Certifications/UIUX%20Webinar%20Certification.pdf',
   },
   {
-    id: 'qa',
+    id: 'dibimbing-qa',
     title: 'Quality Assurance Online Event',
     issuer: 'Dibimbing',
     issued: '29 Apr 2026',
-    image: '/qa.png',
+    category: 'Software & Python',
+    image: '/Certifications/previews/dibimbing-qa.jpg',
+    pdfUrl: '/Certifications/QA%20Webinar%20Certification.pdf',
   },
   {
-    id: 'n8n',
+    id: 'idn-n8n-ai-assistant',
     title: 'Building an AI Assistant with n8n',
     issuer: 'ID-Networkers',
     issued: '23 Apr 2026',
-    image: '/ai.png',
+    category: 'AI & Agents',
+    image: '/Certifications/previews/idn-n8n-ai-assistant.jpg',
+    pdfUrl:
+      '/Certifications/Muhammad%20Zikri%20Rausyan%20Hermawan%20Sertifikat%20Webinar%20IT%20AI%20Automation.pdf',
   },
   {
-    id: 'efset',
-    title: 'EF SET English Certificate',
+    id: 'efset-c1-english',
+    title: 'EF SET English Certificate (69/100, C1 Advanced)',
     issuer: 'EF SET',
     issued: '19 Apr 2026',
-    image: '/efset.png',
+    category: 'Campus & General',
+    image: '/Certifications/previews/efset-c1-english.jpg',
+    pdfUrl: '/Certifications/EF%20SET%20Certificate%20Zikri.pdf',
+    verifyUrl: 'https://cert.efset.org/kn6N9w',
   },
   {
-    id: 'dsml',
+    id: 'dibimbing-dsml',
     title: 'Data Science & Machine Learning Event',
     issuer: 'Dibimbing',
     issued: '17 Apr 2026',
-    image: '/dscert.png',
+    category: 'Data & Cloud',
+    image: '/Certifications/previews/dibimbing-dsml.jpg',
+    pdfUrl: '/Certifications/DS%20Webinar%20Certification.pdf',
   },
   {
-    id: 'pkkbn-cert',
-    title: 'PKKBN-SI 2025 Facilitator',
-    issuer: 'IS Student Association, UPN Veteran Yogyakarta',
+    id: 'himasisfo-advokesma',
+    title: 'Staf Departemen ADVOKESMA (Kabinet Gelora Harmoni)',
+    issuer: 'HIMASISFO, UPN Veteran Yogyakarta',
+    issued: 'Mar 2026',
+    category: 'Campus & General',
+    image: '/Certifications/previews/himasisfo-advokesma.jpg',
+    pdfUrl: '/Certifications/HIMASISFO%20CERTIFICATE.pdf',
+  },
+  {
+    id: 'himasisfo-pkkbn-fasil',
+    title: 'PKKBN-SI 2025 Staff Fasilitator',
+    issuer: 'HIMASISFO, UPN Veteran Yogyakarta',
     issued: '13 Aug 2025',
-    image: '/fasil.png',
+    category: 'Campus & General',
+    image: '/Certifications/previews/himasisfo-pkkbn-fasil.jpg',
+    pdfUrl: '/Certifications/SERTIF%20FASIL.pdf',
   },
 ];
