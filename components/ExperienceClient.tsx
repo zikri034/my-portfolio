@@ -1,0 +1,223 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import {
+  CERTIFICATES,
+  EXPERIENCES,
+  type CertificateItem,
+} from '@/lib/portfolio-data';
+import { ExpandIcon } from './Icons';
+import LightboxModal from './LightboxModal';
+
+type FilterTab = 'All' | 'Leadership' | 'Technical Programs';
+
+const TABS: FilterTab[] = ['All', 'Technical Programs', 'Leadership'];
+
+export default function ExperienceClient() {
+  const [activeTab, setActiveTab] = useState<FilterTab>('All');
+  const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(
+    null,
+  );
+
+  const filteredExperiences =
+    activeTab === 'All'
+      ? EXPERIENCES
+      : EXPERIENCES.filter((item) => item.category === activeTab);
+
+  const handleTabKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const nextIndex =
+      event.key === 'ArrowRight'
+        ? (index + 1) % TABS.length
+        : (index - 1 + TABS.length) % TABS.length;
+    setActiveTab(TABS[nextIndex]);
+    const nextButton = document.getElementById(`exp-tab-${nextIndex}`);
+    nextButton?.focus();
+  };
+
+  return (
+    <>
+      {/* 01 / Experience & Activities Ledger */}
+      <section
+        id="experience"
+        aria-labelledby="exp-ledger-heading"
+        className="border-b border-[var(--color-grid-line)]"
+      >
+        <div className="flex flex-col justify-between gap-6 border-b border-[var(--color-grid-line)] p-6 sm:p-8 lg:flex-row lg:items-end lg:p-10">
+          <div>
+            <p className="font-mono-meta text-[var(--color-accent)]">
+              01 / Experience & Activities
+            </p>
+            <h1
+              id="exp-ledger-heading"
+              className="type-hero mt-3 font-extrabold text-[var(--color-text-primary)]"
+            >
+              Leadership and technical record.
+            </h1>
+            <p className="mt-4 max-w-[52ch] text-[var(--color-text-muted)]">
+              Student association leadership at UPN Veteran Yogyakarta alongside
+              verified technical training in AI agents, QA testing, UI/UX, and
+              data science.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Filter experience by category"
+            className="flex flex-wrap gap-2 lg:shrink-0"
+          >
+            {TABS.map((tab, idx) => {
+              const selected = activeTab === tab;
+              return (
+                <button
+                  key={tab}
+                  id={`exp-tab-${idx}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls="experience-panel"
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActiveTab(tab)}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                  className={`min-h-[44px] rounded-[4px] border px-4 text-sm font-semibold transition-colors ${
+                    selected
+                      ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-accent-ink)]'
+                      : 'border-[var(--color-grid-strong)] bg-transparent text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]'
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div
+          id="experience-panel"
+          role="tabpanel"
+          aria-labelledby={`exp-tab-${TABS.indexOf(activeTab)}`}
+        >
+          <ol className="divide-y divide-[var(--color-grid-line)]">
+            {filteredExperiences.map((item, idx) => (
+              <li
+                key={item.id}
+                className="grid grid-cols-1 gap-3 p-6 transition-colors hover:bg-[var(--color-bg-elevated)] sm:grid-cols-12 sm:gap-6 sm:px-8 lg:px-10"
+              >
+                <div className="flex items-center justify-between sm:col-span-3 sm:block">
+                  <span className="font-mono-meta text-[var(--color-accent)]">
+                    {String(idx + 1).padStart(2, '0')} / {item.period}
+                  </span>
+                  <p className="font-mono-meta text-[var(--color-text-muted)] sm:mt-1.5">
+                    {item.category}
+                  </p>
+                </div>
+
+                <div className="sm:col-span-5">
+                  <h2 className="text-lg font-bold text-[var(--color-text-primary)]">
+                    {item.role}
+                  </h2>
+                  <p className="mt-1 text-sm font-medium text-[var(--color-text-muted)]">
+                    {item.organization}
+                  </p>
+                </div>
+
+                <div className="sm:col-span-4">
+                  <p className="text-sm text-[var(--color-text-muted)]">
+                    {item.detail}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 02 / Licenses & Certifications Grid */}
+      <section aria-labelledby="certifications-heading">
+        <div className="flex flex-col justify-between gap-3 border-b border-[var(--color-grid-line)] p-6 sm:flex-row sm:items-end sm:p-8 lg:p-10">
+          <div>
+            <p className="font-mono-meta text-[var(--color-text-muted)]">
+              02 / Licenses & Certifications
+            </p>
+            <h2
+              id="certifications-heading"
+              className="type-h2 mt-2 font-bold text-[var(--color-text-primary)]"
+            >
+              Verified credentials ({CERTIFICATES.length})
+            </h2>
+          </div>
+          <p className="font-mono-meta text-[var(--color-text-muted)]">
+            Select any certificate to inspect full scan
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          {CERTIFICATES.map((cert, idx) => (
+            <article
+              key={cert.id}
+              className="flex flex-col justify-between border-b border-[var(--color-grid-line)] p-5 transition-colors hover:bg-[var(--color-bg-elevated)] sm:border-r sm:p-6 sm:max-lg:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(4n)]:border-r-0"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 pb-3">
+                  <span className="font-mono-meta text-[var(--color-accent)]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="font-mono-meta text-[var(--color-text-muted)]">
+                    {cert.issued}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(cert)}
+                  aria-label={`Inspect full certificate: ${cert.title}`}
+                  className="group relative block aspect-[4/3] w-full overflow-hidden border border-[var(--color-grid-line)] bg-[var(--color-bg-deep)] text-left transition-colors hover:border-[var(--color-accent)]"
+                >
+                  <Image
+                    src={cert.image}
+                    alt={`${cert.title} certificate issued by ${cert.issuer}`}
+                    fill
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                    className="object-cover"
+                  />
+                  <span className="absolute right-2 bottom-2 inline-flex min-h-[36px] items-center gap-1.5 border border-[var(--color-grid-strong)] bg-[var(--color-bg-deep)]/90 px-2.5 py-1 font-mono-meta text-[var(--color-text-primary)] transition-colors group-hover:border-[var(--color-accent)] group-hover:text-[var(--color-accent)]">
+                    <ExpandIcon size={14} />
+                    <span>Inspect</span>
+                  </span>
+                </button>
+
+                <h3 className="mt-4 text-base font-bold leading-snug text-[var(--color-text-primary)]">
+                  {cert.title}
+                </h3>
+              </div>
+
+              <p className="mt-3 border-t border-[var(--color-grid-line)] pt-3 font-mono-meta text-[var(--color-text-muted)]">
+                {cert.issuer}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <LightboxModal
+        src={selectedCert?.image ?? null}
+        alt={
+          selectedCert
+            ? `${selectedCert.title} certificate from ${selectedCert.issuer}`
+            : ''
+        }
+        caption={
+          selectedCert
+            ? `${selectedCert.title} / ${selectedCert.issuer} (${selectedCert.issued})`
+            : undefined
+        }
+        onClose={() => setSelectedCert(null)}
+      />
+    </>
+  );
+}
