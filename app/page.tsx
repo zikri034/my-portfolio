@@ -29,14 +29,14 @@ export default function HomePage() {
           <CrosshairMark className="absolute -bottom-[6px] -right-[4px] z-10" />
 
           {/* Left Zone: Editorial Headline & Primary CTA */}
-          <div className="flex flex-col justify-between border-b border-[var(--color-grid-line)] p-6 sm:p-8 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-12">
+          <div className="flex flex-col justify-between border-b border-[var(--color-grid-line)] p-6 sm:p-8 lg:col-span-4 lg:border-b-0 lg:border-r lg:p-10 xl:p-12">
             <div>
               <p className="font-mono-meta text-[var(--color-text-muted)]">
                 00 / Portfolio 2026
               </p>
               <h1
                 id="hero-heading"
-                className="type-hero mt-5 font-extrabold text-[var(--color-text-primary)]"
+                className="mt-5 text-[clamp(2.5rem,5.4vw+0.9rem,4.25rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[var(--color-text-primary)] lg:text-[clamp(2.65rem,3.3vw+0.65rem,3.95rem)]"
               >
                 Full-stack code.
                 <br />
@@ -62,25 +62,25 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Center + Right Zones: 2-col split on tablet, 4+3 cols on desktop */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-7">
-            {/* Center Zone: Rectangular Portrait Framed in Grid Cell */}
-            <div className="relative min-h-[380px] aspect-[4/5] w-full overflow-hidden border-b border-[var(--color-grid-line)] bg-[var(--color-bg-deep)] sm:aspect-auto sm:min-h-[440px] sm:border-b-0 sm:border-r lg:col-span-4 lg:min-h-full">
+          {/* Center + Right Zones: 2-col split on tablet, 5+3 cols on desktop */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-8">
+            {/* Center Zone: Editorial Guitar Portrait Framed in Grid Cell */}
+            <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-[var(--color-grid-line)] bg-[var(--color-bg-primary)] sm:aspect-auto sm:min-h-[480px] sm:border-b-0 sm:border-r lg:col-span-5 lg:min-h-full">
               <Image
-                src="/profile.jpeg"
-                alt="Portrait of Muhammad Zikri Rausyan Hermawan"
+                src="/hero-mainz.jpg"
+                alt="Editorial portrait of Zikri Rausyan playing a sunburst electric guitar under warm amber rim light"
                 fill
                 preload
                 loading="eager"
                 fetchPriority="high"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 34vw"
-                className="object-cover object-top scale-[1.04]"
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 42vw"
+                className="object-contain object-center"
               />
               <div
                 aria-hidden="true"
-                className="portrait-vignette pointer-events-none absolute inset-0"
+                className="hero-portrait-fade pointer-events-none absolute inset-0"
               />
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-[var(--color-grid-line)] bg-[var(--color-bg-primary)]/85 px-4 py-3">
+              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-[var(--color-grid-line)] bg-[var(--color-bg-primary)]/90 px-4 py-3">
                 <span className="font-mono-meta text-[var(--color-text-primary)]">
                   Zikri Rausyan
                 </span>
