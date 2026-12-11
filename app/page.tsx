@@ -13,10 +13,16 @@ import {
   PROFILE,
   SKILL_GROUPS,
 } from '@/lib/portfolio-data';
+import { getGithubRepos } from '@/lib/github';
 
-export default function HomePage() {
+export const revalidate = 1800;
+
+export default async function HomePage() {
   const [featuredProject, ...secondaryProjects] = FALLBACK_PROJECTS;
   const recentHighlights = EXPERIENCES.slice(0, 5);
+  const githubData = await getGithubRepos();
+  const ownGithubRepos = githubData.repos.filter((repo) => !repo.fork);
+  const latestGithubRepos = ownGithubRepos.slice(0, 4);
 
   return (
     <PageTransition>
@@ -316,6 +322,78 @@ export default function HomePage() {
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* Live GitHub Feed Strip */}
+          <div className="border-t border-[var(--color-grid-line)] bg-[var(--color-bg-deep)]">
+            <div className="flex flex-col justify-between gap-3 border-b border-[var(--color-grid-line)] px-6 py-5 sm:flex-row sm:items-center sm:px-8 lg:px-10">
+              <div>
+                <p className="font-mono-meta text-[var(--color-accent)]">
+                  Live GitHub Feed / {ownGithubRepos.length} Public Repos
+                </p>
+                <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+                  Recently updated repositories synced from{' '}
+                  {PROFILE.githubHandle}.
+                </p>
+              </div>
+              <Link
+                href="/projects#github"
+                className="inline-flex min-h-[44px] items-center gap-1.5 self-start text-sm font-semibold text-[var(--color-accent)] underline underline-offset-4 hover:text-[var(--color-text-primary)] sm:self-auto"
+              >
+                <span>Browse All {ownGithubRepos.length} Repos</span>
+                <ExternalArrowIcon size={15} />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+              {latestGithubRepos.map((repo, idx) => (
+                <article
+                  key={repo.id}
+                  className="flex min-w-0 flex-col justify-between border-b border-[var(--color-grid-line)] p-5 transition-colors hover:bg-[var(--color-bg-elevated)] sm:border-r sm:p-6 sm:max-lg:[&:nth-child(2n)]:border-r-0 lg:border-b-0 lg:[&:nth-child(4n)]:border-r-0"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono-meta text-[var(--color-accent)]">
+                        {String(idx + 1).padStart(2, '0')} /{' '}
+                        {repo.language ?? 'Code'}
+                      </span>
+                      <span className="font-mono-meta text-[var(--color-text-muted)]">
+                        {repo.updated_label}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 break-words text-base font-bold text-[var(--color-text-primary)]">
+                      {repo.name}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 text-sm text-[var(--color-text-muted)]">
+                      {repo.description || 'Public repository on GitHub.'}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-grid-line)] pt-3">
+                    <a
+                      href={repo.html_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 font-mono-meta text-[var(--color-text-primary)] underline underline-offset-4 hover:text-[var(--color-accent)]"
+                    >
+                      <span>Repo</span>
+                      <ExternalArrowIcon size={13} />
+                    </a>
+                    {repo.homepage && (
+                      <a
+                        href={repo.homepage}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 font-mono-meta text-[var(--color-accent)] underline underline-offset-4 hover:text-[var(--color-text-primary)]"
+                      >
+                        <span>Demo</span>
+                        <ExternalArrowIcon size={13} />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
