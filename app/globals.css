@@ -228,6 +228,51 @@
   animation: page-reveal 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes route-popup-in {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translateY(22px) rotateX(14deg) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes route-popup-out {
+  from {
+    opacity: 1;
+    transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: perspective(1000px) translateY(-20px) rotateX(-10deg) scale(0.97);
+  }
+}
+
+@keyframes route-bar-fill {
+  from {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+.route-popup-enter {
+  animation: route-popup-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.route-popup-exit {
+  animation: route-popup-out 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.route-popup-bar {
+  animation: route-bar-fill 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

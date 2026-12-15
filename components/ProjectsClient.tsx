@@ -8,7 +8,9 @@ import {
   type ProjectItem,
 } from '@/lib/portfolio-data';
 import { ExpandIcon, ExternalArrowIcon } from './Icons';
+import Interactive3DArtifact from './Interactive3DArtifact';
 import LightboxModal from './LightboxModal';
+import Tilt3D from './Tilt3D';
 
 type RawSupabaseProject = {
   id: string;
@@ -148,46 +150,52 @@ export default function ProjectsClient() {
         aria-labelledby="projects-heading"
         className="border-b border-[var(--color-grid-line)]"
       >
-        <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:flex-row lg:items-end lg:p-10">
-          <div>
-            <p className="font-mono-meta text-[var(--color-accent)]">
-              01 / Project Archive
-            </p>
-            <h1
-              id="projects-heading"
-              className="type-hero mt-3 font-extrabold text-[var(--color-text-primary)]"
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          <div className="flex flex-col justify-between gap-6 border-b border-[var(--color-grid-line)] p-6 sm:p-8 lg:col-span-7 lg:border-b-0 lg:border-r lg:p-10">
+            <div>
+              <p className="font-mono-meta text-[var(--color-accent)]">
+                01 / Project Archive
+              </p>
+              <h1
+                id="projects-heading"
+                className="type-hero mt-3 font-extrabold text-[var(--color-text-primary)]"
+              >
+                Featured work.
+              </h1>
+              <p className="mt-4 max-w-[52ch] text-[var(--color-text-muted)]">
+                Full-stack web applications, spatial GIS mapping, and desktop game
+                engineering built across coursework and independent releases.
+              </p>
+            </div>
+
+            <div
+              role="group"
+              aria-label="Filter projects by discipline"
+              className="flex flex-wrap gap-2"
             >
-              Featured work.
-            </h1>
-            <p className="mt-4 max-w-[52ch] text-[var(--color-text-muted)]">
-              Full-stack web applications, spatial GIS mapping, and desktop game
-              engineering built across coursework and independent releases.
-            </p>
+              {FILTERS.map((filter) => {
+                const active = activeFilter === filter;
+                return (
+                  <button
+                    key={filter}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setActiveFilter(filter)}
+                    className={`min-h-[44px] rounded-[4px] border px-4 text-sm font-semibold transition-colors ${
+                      active
+                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-accent-ink)]'
+                        : 'border-[var(--color-grid-strong)] bg-transparent text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]'
+                    }`}
+                  >
+                    {filter}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div
-            role="group"
-            aria-label="Filter projects by discipline"
-            className="flex flex-wrap gap-2"
-          >
-            {FILTERS.map((filter) => {
-              const active = activeFilter === filter;
-              return (
-                <button
-                  key={filter}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setActiveFilter(filter)}
-                  className={`min-h-[44px] rounded-[4px] border px-4 text-sm font-semibold transition-colors ${
-                    active
-                      ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-accent-ink)]'
-                      : 'border-[var(--color-grid-strong)] bg-transparent text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]'
-                  }`}
-                >
-                  {filter}
-                </button>
-              );
-            })}
+          <div className="lg:col-span-5">
+            <Interactive3DArtifact variant="polyhedron" className="h-full" />
           </div>
         </div>
 
@@ -352,31 +360,33 @@ export default function ProjectsClient() {
                     mediaFirst ? 'lg:order-1' : 'lg:order-2'
                   }`}
                 >
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSelectedPreview({
-                        src: project.image_url,
-                        alt: project.image_alt,
-                        caption: `${project.index} / ${project.title}`,
-                      })
-                    }
-                    aria-label={`Open full preview of ${project.title}`}
-                    className="group relative block aspect-[16/10] w-full overflow-hidden border border-[var(--color-grid-line)] bg-[var(--color-bg-deep)] text-left transition-colors hover:border-[var(--color-accent)]"
-                  >
-                    <Image
-                      src={project.image_url}
-                      alt={project.image_alt}
-                      fill
-                      unoptimized={isRemote}
-                      sizes="(max-width: 1023px) 100vw, 58vw"
-                      className="object-contain p-2"
-                    />
-                    <span className="absolute right-3 bottom-3 inline-flex min-h-[36px] items-center gap-1.5 border border-[var(--color-grid-strong)] bg-[var(--color-bg-deep)]/90 px-3 py-1 font-mono-meta text-[var(--color-text-primary)] transition-colors group-hover:border-[var(--color-accent)] group-hover:text-[var(--color-accent)]">
-                      <ExpandIcon size={14} />
-                      <span>Full View</span>
-                    </span>
-                  </button>
+                  <Tilt3D maxTilt={4} className="w-full">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedPreview({
+                          src: project.image_url,
+                          alt: project.image_alt,
+                          caption: `${project.index} / ${project.title}`,
+                        })
+                      }
+                      aria-label={`Open full preview of ${project.title}`}
+                      className="group relative block aspect-[16/10] w-full overflow-hidden border border-[var(--color-grid-line)] bg-[var(--color-bg-deep)] text-left transition-colors hover:border-[var(--color-accent)]"
+                    >
+                      <Image
+                        src={project.image_url}
+                        alt={project.image_alt}
+                        fill
+                        unoptimized={isRemote}
+                        sizes="(max-width: 1023px) 100vw, 58vw"
+                        className="object-contain p-2"
+                      />
+                      <span className="absolute right-3 bottom-3 inline-flex min-h-[36px] items-center gap-1.5 border border-[var(--color-grid-strong)] bg-[var(--color-bg-deep)]/90 px-3 py-1 font-mono-meta text-[var(--color-text-primary)] transition-colors group-hover:border-[var(--color-accent)] group-hover:text-[var(--color-accent)]">
+                        <ExpandIcon size={14} />
+                        <span>Full View</span>
+                      </span>
+                    </button>
+                  </Tilt3D>
                 </div>
               </article>
             );

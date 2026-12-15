@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import RouteTransitionOverlay from '@/components/RouteTransitionOverlay';
 import './globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -48,6 +49,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SiteHeader />
+        <RouteTransitionOverlay />
         <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>

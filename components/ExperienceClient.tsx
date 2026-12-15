@@ -9,7 +9,9 @@ import {
   type CertificateItem,
 } from '@/lib/portfolio-data';
 import { ExpandIcon, ExternalArrowIcon } from './Icons';
+import Interactive3DArtifact from './Interactive3DArtifact';
 import LightboxModal from './LightboxModal';
+import Tilt3D from './Tilt3D';
 
 type FilterTab = 'All' | 'Leadership' | 'Technical Programs';
 type CertFilter = 'All' | CertificateCategory;
@@ -63,52 +65,58 @@ export default function ExperienceClient() {
         aria-labelledby="exp-ledger-heading"
         className="border-b border-[var(--color-grid-line)]"
       >
-        <div className="flex flex-col justify-between gap-6 border-b border-[var(--color-grid-line)] p-6 sm:p-8 lg:flex-row lg:items-end lg:p-10">
-          <div>
-            <p className="font-mono-meta text-[var(--color-accent)]">
-              01 / Experience & Activities
-            </p>
-            <h1
-              id="exp-ledger-heading"
-              className="type-hero mt-3 font-extrabold text-[var(--color-text-primary)]"
+        <div className="grid grid-cols-1 border-b border-[var(--color-grid-line)] lg:grid-cols-12">
+          <div className="flex flex-col justify-between gap-6 border-b border-[var(--color-grid-line)] p-6 sm:p-8 lg:col-span-7 lg:border-b-0 lg:border-r lg:p-10">
+            <div>
+              <p className="font-mono-meta text-[var(--color-accent)]">
+                01 / Experience & Activities
+              </p>
+              <h1
+                id="exp-ledger-heading"
+                className="type-hero mt-3 font-extrabold text-[var(--color-text-primary)]"
+              >
+                Leadership and technical record.
+              </h1>
+              <p className="mt-4 max-w-[52ch] text-[var(--color-text-muted)]">
+                Student association leadership at UPN Veteran Yogyakarta alongside
+                verified technical training in AI agents, cloud data science, QA
+                testing, and UI/UX.
+              </p>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Filter experience by category"
+              className="flex flex-wrap gap-2 lg:shrink-0"
             >
-              Leadership and technical record.
-            </h1>
-            <p className="mt-4 max-w-[52ch] text-[var(--color-text-muted)]">
-              Student association leadership at UPN Veteran Yogyakarta alongside
-              verified technical training in AI agents, cloud data science, QA
-              testing, and UI/UX.
-            </p>
+              {TABS.map((tab, idx) => {
+                const selected = activeTab === tab;
+                return (
+                  <button
+                    key={tab}
+                    id={`exp-tab-${idx}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-controls="experience-panel"
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => setActiveTab(tab)}
+                    onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                    className={`min-h-[44px] rounded-[4px] border px-4 text-sm font-semibold transition-colors ${
+                      selected
+                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-accent-ink)]'
+                        : 'border-[var(--color-grid-strong)] bg-transparent text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]'
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Filter experience by category"
-            className="flex flex-wrap gap-2 lg:shrink-0"
-          >
-            {TABS.map((tab, idx) => {
-              const selected = activeTab === tab;
-              return (
-                <button
-                  key={tab}
-                  id={`exp-tab-${idx}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls="experience-panel"
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActiveTab(tab)}
-                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className={`min-h-[44px] rounded-[4px] border px-4 text-sm font-semibold transition-colors ${
-                    selected
-                      ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-accent-ink)]'
-                      : 'border-[var(--color-grid-strong)] bg-transparent text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]'
-                  }`}
-                >
-                  {tab}
-                </button>
-              );
-            })}
+          <div className="lg:col-span-5">
+            <Interactive3DArtifact variant="orbital-rings" className="h-full" />
           </div>
         </div>
 
@@ -230,24 +238,26 @@ export default function ExperienceClient() {
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCert(cert)}
-                    aria-label={`Inspect full certificate: ${cert.title}`}
-                    className="group relative block aspect-[4/3] w-full overflow-hidden border border-[var(--color-grid-line)] bg-[var(--color-bg-deep)] text-left transition-colors hover:border-[var(--color-accent)]"
-                  >
-                    <Image
-                      src={cert.image}
-                      alt={`${cert.title} certificate issued by ${cert.issuer}`}
-                      fill
-                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
-                      className="object-contain p-1.5"
-                    />
-                    <span className="absolute right-2 bottom-2 inline-flex min-h-[36px] items-center gap-1.5 border border-[var(--color-grid-strong)] bg-[var(--color-bg-deep)]/95 px-2.5 py-1 font-mono-meta text-[var(--color-text-primary)] transition-colors group-hover:border-[var(--color-accent)] group-hover:text-[var(--color-accent)]">
-                      <ExpandIcon size={14} />
-                      <span>Inspect</span>
-                    </span>
-                  </button>
+                  <Tilt3D maxTilt={4} className="w-full">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCert(cert)}
+                      aria-label={`Inspect full certificate: ${cert.title}`}
+                      className="group relative block aspect-[4/3] w-full overflow-hidden border border-[var(--color-grid-line)] bg-[var(--color-bg-deep)] text-left transition-colors hover:border-[var(--color-accent)]"
+                    >
+                      <Image
+                        src={cert.image}
+                        alt={`${cert.title} certificate issued by ${cert.issuer}`}
+                        fill
+                        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                        className="object-contain p-1.5"
+                      />
+                      <span className="absolute right-2 bottom-2 inline-flex min-h-[36px] items-center gap-1.5 border border-[var(--color-grid-strong)] bg-[var(--color-bg-deep)]/95 px-2.5 py-1 font-mono-meta text-[var(--color-text-primary)] transition-colors group-hover:border-[var(--color-accent)] group-hover:text-[var(--color-accent)]">
+                        <ExpandIcon size={14} />
+                        <span>Inspect</span>
+                      </span>
+                    </button>
+                  </Tilt3D>
 
                   <h3 className="mt-4 text-base font-bold leading-snug text-[var(--color-text-primary)]">
                     {cert.title}

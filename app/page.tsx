@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import PageTransition from '@/components/PageTransition';
+import Interactive3DArtifact from '@/components/Interactive3DArtifact';
+import Tilt3D from '@/components/Tilt3D';
 import {
   ArrowRightIcon,
   CrosshairMark,
@@ -73,20 +75,22 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-8">
             {/* Center Zone: Editorial Guitar Portrait Framed in Grid Cell */}
             <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-[var(--color-grid-line)] bg-[var(--color-bg-primary)] sm:aspect-auto sm:min-h-[480px] sm:border-b-0 sm:border-r lg:col-span-5 lg:min-h-full">
-              <Image
-                src="/hero-mainz.jpg"
-                alt="Editorial portrait of Zikri Rausyan playing a sunburst electric guitar under warm amber rim light"
-                fill
-                preload
-                loading="eager"
-                fetchPriority="high"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 42vw"
-                className="object-contain object-center"
-              />
-              <div
-                aria-hidden="true"
-                className="hero-portrait-fade pointer-events-none absolute inset-0"
-              />
+              <Tilt3D maxTilt={4} className="relative h-full w-full">
+                <Image
+                  src="/hero-mainz.jpg"
+                  alt="Editorial portrait of Zikri Rausyan playing a sunburst electric guitar under warm amber rim light"
+                  fill
+                  preload
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 42vw"
+                  className="object-contain object-center"
+                />
+                <div
+                  aria-hidden="true"
+                  className="hero-portrait-fade pointer-events-none absolute inset-0"
+                />
+              </Tilt3D>
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-[var(--color-grid-line)] bg-[var(--color-bg-primary)]/90 px-4 py-3">
                 <span className="font-mono-meta text-[var(--color-text-primary)]">
                   Zikri Rausyan
@@ -176,15 +180,17 @@ export default async function HomePage() {
           {/* Flagship Project 01: Wide Asymmetric Split */}
           <article className="grid grid-cols-1 border-b border-[var(--color-grid-line)] transition-colors hover:bg-[var(--color-bg-elevated)] lg:grid-cols-12">
             <div className="border-b border-[var(--color-grid-line)] bg-[var(--color-bg-deep)] p-4 sm:p-6 lg:col-span-7 lg:border-b-0 lg:border-r lg:p-8">
-              <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--color-grid-line)] bg-[var(--color-bg-deep)]">
-                <Image
-                  src={featuredProject.image_url}
-                  alt={featuredProject.image_alt}
-                  fill
-                  sizes="(max-width: 1023px) 100vw, 58vw"
-                  className="object-cover object-top"
-                />
-              </div>
+              <Tilt3D maxTilt={4} className="w-full">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--color-grid-line)] bg-[var(--color-bg-deep)]">
+                  <Image
+                    src={featuredProject.image_url}
+                    alt={featuredProject.image_alt}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 58vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+              </Tilt3D>
             </div>
 
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-10">
@@ -418,6 +424,12 @@ export default async function HomePage() {
                 Core disciplines
               </h2>
             </div>
+
+            <Interactive3DArtifact
+              variant="cube-matrix"
+              compact
+              className="border-b"
+            />
 
             <div className="divide-y divide-[var(--color-grid-line)]">
               {SKILL_GROUPS.map((group) => (

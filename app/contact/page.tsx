@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import PageTransition from '@/components/PageTransition';
 import ContactForm from '@/components/ContactForm';
+import Interactive3DArtifact from '@/components/Interactive3DArtifact';
 import { ExternalArrowIcon } from '@/components/Icons';
 import { PROFILE } from '@/lib/portfolio-data';
 
@@ -35,6 +36,12 @@ export default function ContactPage() {
                 and applied ML collaborations. Based in {PROFILE.location}.
               </p>
             </div>
+
+            <Interactive3DArtifact
+              variant="signal-torus"
+              compact
+              className="border-b"
+            />
 
             <div className="divide-y divide-[var(--color-grid-line)]">
               <a

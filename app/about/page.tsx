@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import PageTransition from '@/components/PageTransition';
+import Interactive3DArtifact from '@/components/Interactive3DArtifact';
+import Tilt3D from '@/components/Tilt3D';
 import { ArrowRightIcon, CrosshairMark } from '@/components/Icons';
 import {
   CERTIFICATES,
@@ -29,20 +31,22 @@ export default function AboutPage() {
           <CrosshairMark className="absolute -bottom-[6px] -right-[4px] z-10" />
 
           <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-[var(--color-grid-line)] bg-[var(--color-bg-deep)] sm:aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-[520px] lg:border-b-0 lg:border-r">
-            <Image
-              src="/organteng.png"
-              alt="Zikri Rausyan outdoors in Yogyakarta highlands"
-              fill
-              preload
-              loading="eager"
-              fetchPriority="high"
-              sizes="(max-width: 1023px) 100vw, 42vw"
-              className="object-cover object-center"
-            />
-            <div
-              aria-hidden="true"
-              className="portrait-vignette pointer-events-none absolute inset-0"
-            />
+            <Tilt3D maxTilt={4} className="relative h-full w-full">
+              <Image
+                src="/organteng.png"
+                alt="Zikri Rausyan outdoors in Yogyakarta highlands"
+                fill
+                preload
+                loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 1023px) 100vw, 42vw"
+                className="object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                className="portrait-vignette pointer-events-none absolute inset-0"
+              />
+            </Tilt3D>
             <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-[var(--color-grid-line)] bg-[var(--color-bg-primary)]/90 px-5 py-3">
               <span className="font-mono-meta text-[var(--color-text-primary)]">
                 01 / Profile
@@ -120,6 +124,12 @@ export default function AboutPage() {
                 Academic track
               </h2>
             </div>
+
+            <Interactive3DArtifact
+              variant="topography"
+              compact
+              className="border-b"
+            />
 
             <ol className="divide-y divide-[var(--color-grid-line)]">
               {EDUCATION.map((item, idx) => (
